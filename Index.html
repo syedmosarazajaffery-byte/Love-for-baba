@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Baba</title>
+<style>
+  body {
+    background: #f5f1e8; /* cream */
+    color: #556b2f; /* olive green */
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  h1 {
+    font-size: 48px;
+    margin: 10px 0;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 30px;
+  }
+
+  button {
+    padding: 12px 35px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #556b2f;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  button:hover {
+    opacity: 0.85;
+  }
+
+  img {
+    width: 80%;
+    max-width: 400px;
+    border-radius: 15px;
+    display: block;
+    margin: 20px auto;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="main-title">Hi</h1>
+<h2 id="sub-title">Hello</h2>
+
+<img id="pic" src="" style="display:none;">
+
+<button id="next-btn" onclick="nextStep()">Start</button>
+
+<script>
+  // Steps content
+  const steps = [
+    {pic: "pic1.jpg", text: "I love you"},
+    {pic: "pic2.jpg", text: "Thank you Baba"},
+    {pic: "pic3.jpg", text: "You are my everything"},
+    {pic: "pic4.jpg", text: "You are my hero"}
+  ];
+
+  let step = -1; // initial step
+
+  function nextStep() {
+    step++;
+    if(step === 0) {
+      // first pic + text
+      document.getElementById("pic").style.display = "block";
+      document.getElementById("pic").src = steps[0].pic;
+      document.getElementById("sub-title").textContent = steps[0].text;
+      document.getElementById("main-title").style.display = "none"; // hide Hi
+      document.getElementById("next-btn").textContent = "Next";
+    } else if(step < steps.length) {
+      document.getElementById("pic").src = steps[step].pic;
+      document.getElementById("sub-title").textContent = steps[step].text;
+      if(step === steps.length -1) {
+        document.getElementById("next-btn").style.display = "none"; // hide button on last step
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
